@@ -1,0 +1,16 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# ローカル設定
+.zshrc.local
+
+# エディタ
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Neovim プラグインキャッシュ
+config/nvim/lazy-lock.json

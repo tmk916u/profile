@@ -1,0 +1,37 @@
+# ============================================================
+# Brewfile - Homebrew Packages
+# ============================================================
+
+# --- タップ ---
+
+# --- 基本ツール ---
+brew "git"
+brew "curl"
+brew "wget"
+brew "coreutils"
+
+# --- シェル & ターミナル ---
+brew "zsh"
+brew "tmux"
+brew "starship"
+
+# --- エディタ ---
+brew "neovim"
+
+# --- 検索 & ファイル操作 ---
+brew "ripgrep"        # 高速grep
+brew "fd"             # 高速find
+brew "fzf"            # ファジーファインダー
+brew "bat"            # catの高機能版
+brew "eza"            # lsの高機能版
+brew "tree"           # ディレクトリツリー表示
+
+# --- ユーティリティ ---
+brew "jq"             # JSON処理
+brew "htop"           # プロセスモニタ
+brew "tldr"           # manの簡易版
+brew "gh"             # GitHub CLI
+brew "lazygit"        # Git TUI
+
+# --- フォント ---
+cask "font-hack-nerd-font"

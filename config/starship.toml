@@ -1,0 +1,106 @@
+# ============================================================
+# starship.toml - Starship Prompt Configuration
+# Theme: Gruvbox Dark
+# ============================================================
+
+# タイムアウト設定
+command_timeout = 1000
+
+# プロンプトのフォーマット
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_status\
+$python\
+$nodejs\
+$rust\
+$golang\
+$docker_context\
+$cmd_duration\
+$line_break\
+$character"""
+
+# 改行
+[line_break]
+disabled = false
+
+# キャラクター（プロンプト記号）
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+
+# ディレクトリ
+[directory]
+style = "bold #83a598"
+truncation_length = 3
+truncate_to_repo = true
+format = "[$path]($style)[$read_only]($read_only_style) "
+
+# Git ブランチ
+[git_branch]
+style = "bold #fe8019"
+format = "[$symbol$branch(:$remote_branch)]($style) "
+symbol = " "
+
+# Git ステータス
+[git_status]
+style = "bold #fabd2f"
+format = '([$all_status$ahead_behind]($style) )'
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+modified = "!${count}"
+staged = "+${count}"
+untracked = "?${count}"
+deleted = "✘${count}"
+
+# コマンド実行時間
+[cmd_duration]
+style = "bold #b8bb26"
+min_time = 2_000
+format = "[$duration]($style) "
+
+# ユーザー名
+[username]
+style_user = "bold #d3869b"
+style_root = "bold red"
+format = "[$user]($style) "
+show_always = false
+
+# ホスト名
+[hostname]
+style = "bold #8ec07c"
+format = "[@$hostname]($style) "
+ssh_only = true
+
+# Python
+[python]
+style = "bold #b8bb26"
+format = '[${symbol}${pyenv_prefix}(${version} )(\($virtualenv\) )]($style)'
+symbol = " "
+
+# Node.js
+[nodejs]
+style = "bold #98971a"
+format = "[$symbol($version)]($style) "
+symbol = " "
+
+# Rust
+[rust]
+style = "bold #fb4934"
+format = "[$symbol($version)]($style) "
+symbol = " "
+
+# Go
+[golang]
+style = "bold #83a598"
+format = "[$symbol($version)]($style) "
+symbol = " "
+
+# Docker
+[docker_context]
+style = "bold #458588"
+format = "[$symbol$context]($style) "
+symbol = " "
